@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GERMANY 2026 | Dossiê Oficial Die Mannschaft</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700;900&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #FFCE00; --red: #DD0000; --black: #000000; --white: #ffffff;
+            --gray-dark: #0a0a0a; --gray-light: #151515; --transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--black); color: var(--white); scroll-behavior: smooth; overflow-x: hidden; }
+        .container { width: 90%; max-width: 1300px; margin: 0 auto; }
+        section { padding: 100px 0; border-bottom: 1px solid #222; }
+        
+        .title-main { 
+            font-family: 'Oswald', sans-serif; font-size: clamp(2.5rem, 8vw, 5.5rem); 
+            text-transform: uppercase; line-height: 1; margin-bottom: 40px; 
+            border-left: 15px solid var(--red); padding-left: 20px; 
+        }
+
+        /* Header */
+        header { position: fixed; width: 100%; padding: 15px 0; background: rgba(0,0,0,0.95); z-index: 1000; border-bottom: 2px solid var(--gold); backdrop-filter: blur(10px); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Oswald'; font-size: 1.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 900; }
+        .logo span { color: var(--gold); }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { color: var(--white); text-decoration: none; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); }
+        nav a:hover { color: var(--gold); }
+
+        /* Hero Section */
+        .hero { 
+            height: 100vh; 
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.8)), 
+                        url('https://midianinja.org/wp-content/uploads/2022/11/image_2022-11-23_07-24-16.png') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center; text-align: center; 
+        }
+        .hero p { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 8px; color: var(--gold); margin-bottom: 10px; }
+        .hero h1 { font-family: 'Oswald', sans-serif; font-size: clamp(4rem, 15vw, 12rem); color: var(--white); line-height: 0.85; text-transform: uppercase; font-weight: 900; text-shadow: 0 10px 30px rgba(0,0,0,0.9); }
+        .hero h1 span { color: var(--gold); }
+
+        /* Jogadores */
+        .player-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+        .player-card { background: var(--gray-light); border-radius: 8px; overflow: hidden; border: 1px solid #222; transition: var(--transition); text-align: center; padding-bottom: 15px;}
+        .player-img { height: 220px; background-color: #222; filter: grayscale(1); transition: 0.3s; }
+        .player-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .player-card:hover .player-img { filter: grayscale(0); }
+        .player-info h4 { color: var(--gold); text-transform: uppercase; margin-top: 10px; font-size: 0.9rem; }
+        .player-age { font-size: 0.75rem; color: var(--white); opacity: 0.9; font-weight: 700; margin: 2px 0 5px 0; }
+        .player-info p { font-size: 0.7rem; opacity: 0.6; text-transform: uppercase; }
+
+        /* História */
+        .history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; }
+        .trophy-large { font-family: 'Oswald'; font-size: clamp(6rem, 15vw, 10rem); color: var(--gold); line-height: 0.8; }
+        .event-list { border-left: 2px solid var(--red); padding-left: 30px; }
+        .event-item { margin-bottom: 40px; position: relative; }
+        .event-item::before { content: ''; position: absolute; left: -36px; top: 5px; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; }
+
+        /* Cultura */
+        .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .culture-card { background: var(--gray-light); padding: 30px; border-radius: 10px; border-top: 3px solid var(--red); }
+        .culture-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 5px; margin-top: 15px; }
+
+        /* Quiz */
+        .quiz-container { max-width: 800px; margin: 0 auto; background: var(--gray-light); padding: 50px; border: 2px solid var(--gold); border-radius: 20px; text-align: center; margin-bottom: 50px;}
+        .quiz-step { display: none; }
+        .quiz-step.active { display: block; }
+        .quiz-opt { display: block; width: 100%; padding: 15px; margin: 10px 0; background: #222; border: 1px solid #444; color: white; cursor: pointer; border-radius: 8px; font-weight: 700; transition: 0.3s; }
+        .quiz-opt:hover { background: var(--gold); color: black; }
+        .btn-action { display: inline-block; padding: 18px 45px; background: var(--red); color: white; text-decoration: none; font-weight: 900; text-transform: uppercase; border-radius: 5px; cursor: pointer; border: none; font-family: 'Oswald'; margin-top: 20px; }
+
+        /* SIMULADOR DE PLACAR */
+        .sim-arena { background: #111; padding: 50px; border-radius: 30px; border: 3px solid var(--gold); text-align: center; }
+        .scoreboard { display: flex; align-items: center; justify-content: center; gap: 30px; margin: 30px 0; }
+        .team-box { flex: 1; }
+        .team-name-big { font-family: 'Oswald'; font-size: 2.5rem; margin-top: 15px; }
+        .flag-giant { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto; border: 5px solid #fff; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+        .points { font-family: 'Oswald'; font-size: 8rem; font-weight: 900; color: var(--gold); line-height: 1; }
+        
+        .ger-flag-sim { background: linear-gradient(#000 33.3%, #DD0000 33.3% 66.6%, #FFCE00 66.6%); }
+        .adv-flag-sim { background: #333; }
+
+        @media (max-width: 768px) {
+            .scoreboard { flex-direction: column; }
+            .points { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-content">
+            <div class="logo">GERMANY<span>2026</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#selecao">O Time</a></li>
+                    <li><a href="#historia">História</a></li>
+                    <li><a href="#cultura">Cultura</a></li>
+                    <li><a href="#quiz">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <p>Ready for the Penta</p>
+            <h1>DEUTSCH<span>LAND</span></h1>
+            <a href="#quiz" class="btn-action">JOGAR O QUIZ</a>
+        </div>
+    </section>
+
+    <section id="selecao" class="container">
+        <h2 class="title-main">O Time Completo</h2>
+        <div class="player-grid" id="squad-container"></div>
+    </section>
+
+    <section id="historia" style="background: #050505;">
+        <div class="container">
+            <h2 class="title-main">Nossa História</h2>
+            <div class="history-grid">
+                <div class="trophy-large">4X <br> <span style="font-size: 1.5rem; letter-spacing: 5px;">CAMPEÃ</span></div>
+                <div class="event-list">
+                    <div class="event-item"><h3>1954: MILAGRE DE BERNA</h3><p>Vitória histórica que reconstruiu o orgulho alemão.</p></div>
+                    <div class="event-item"><h3>1974: REINADO EM CASA</h3><p>A era de Franz Beckenbauer e o futebol total.</p></div>
+                    <div class="event-item"><h3>1990: A UNIFICAÇÃO</h3><p>Título vencido no ano da queda do Muro.</p></div>
+                    <div class="event-item"><h3>2014: O TETRA NO BRASIL</h3><p>O épico 7x1 e o gol de Götze na final.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cultura" class="container">
+        <h2 class="title-main">Cultura Alemã</h2>
+        <div class="culture-grid">
+            <div class="culture-card">
+                <h3>Gastronomia</h3>
+                <p>O Schweinshaxe é o joelho de porco assado com pele crocante. Acompanha Knödel, Sauerkraut e Brezel.</p>
+                <img src="https://oficinadeinverno.com.br/cdn/shop/articles/oficina-de-inverno-comidas-tipicas-da-alemanha-capa.jpg?v=1659291023" alt="Gastronomia">
+            </div>
+            <div class="culture-card">
+                <h3>Oktoberfest</h3>
+                <p>A lendária celebração que une cerveja e alegria da Baviera para o mundo!</p>
+                <img src="https://viagemeturismo.abril.com.br/wp-content/uploads/2025/09/oktoberfest-blumenau-2.jpg?quality=70&strip=info&resize=1080,565&crop=1" alt="Oktoberfest">
+            </div>
+            <div class="culture-card">
+                <h3>Engenharia</h3>
+                <p>Precisão e inovação técnica mundial pelo selo "Made in Germany".</p>
+                <img src="https://keystoneacademic-res.cloudinary.com/image/upload/c_fill,w_3840,h_1645,g_auto/dpr_auto/f_auto/q_auto/v1/element/16/164804_1400x400.jpg" alt="Engenharia">
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz">
+        <div class="container">
+            <h2 class="title-main">Quiz e Simulação</h2>
+            <div class="quiz-container">
+                <div class="quiz-step active" id="step1">
+                    <h3>Como você resolve um problema?</h3>
+                    <button class="quiz-opt" onclick="nextQuestion(1, 'defesa')">Paciência e segurança.</button>
+                    <button class="quiz-opt" onclick="nextQuestion(1, 'meio')">Inteligência.</button>
+                    <button class="quiz-opt" onclick="nextQuestion(1, 'ataque')">Velocidade.</button>
+                </div>
+                <div id="quiz-result-area" style="display:none;">
+                    <p>VOCÊ É O JOGADOR:</p>
+                    <div id="player-result" style="font-size: 3rem; color: var(--gold); font-family: 'Oswald'; margin: 20px 0;"></div>
+                    <button class="btn-action" onclick="location.reload()">REFAZER</button>
+                </div>
+            </div>
+
+            <div class="sim-arena">
+                <h2 style="font-family: 'Oswald'; letter-spacing: 5px;">SIMULADOR DE PARTIDA RÁPIDA</h2>
+                <div class="scoreboard">
+                    <div class="team-box">
+                        <div class="flag-giant ger-flag-sim"></div>
+                        <div class="team-name-big">ALEMANHA</div>
+                    </div>
+                    <div class="points" id="score-ger">0</div>
+                    <div style="font-family: 'Oswald'; font-size: 3rem;">X</div>
+                    <div class="points" id="score-adv">0</div>
+                    <div class="team-box">
+                        <div id="adv-flag" class="flag-giant adv-flag-sim"></div>
+                        <div id="adv-name" class="team-name-big">ADVERSÁRIO</div>
+                    </div>
+                </div>
+                <button class="btn-action" onclick="simulateMatch()" style="background: var(--gold); color: black;">SIMULAR PARTIDA</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // TODOS OS 26 JOGADORES RESTAURADOS
+        const squad = [
+            {n: "Ter Stegen", p: "Goleiro", i: 34, img: 'https://www.mundodeportivo.com/files/article_main_microformat/files/fp/uploads/2022/11/18/637779059d036.r_d.678-384-8791.jpeg'},
+            {n: "Manuel Neuer", p: "Goleiro", i: 40, img: 'https://www.deutschland.de/sites/default/files/media/image/2018-fif-world-cup--manuel-neuer-goal-keeper-germany_0.jpg'},
+            {n: "Kevin Trapp", p: "Goleiro", i: 35, img: 'https://cdn-img.zerozero.pt/img/planteis/535/7368535_.png'},
+            {n: "Antonio Rüdiger", p: "Zagueiro", i: 33, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFf1oSe4E0arCJfe5RPCcex2LTFkBEZ9--yQ&s'},
+            {n: "Schlotterbeck", p: "Zagueiro", i: 26, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/95/10856795_nico_schlotterbeck_20240607114825.jpg'},
+            {n: "Jonathan Tah", p: "Zagueiro", i: 30, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/72/10856772_jonathan_tah_20240607114825.jpg'},
+            {n: "Joshua Kimmich", p: "Lateral Dir.", i: 31, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/73/10856773_joshua_kimmich_20240607114825.jpg'},
+            {n: "David Raum", p: "Lateral Esq.", i: 28, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/82/10856782_david_raum_20240607115231.jpg'},
+            {n: "Mittelstädt", p: "Lateral", i: 29, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/78/10856778_max_mittelstadt_20240607115129.jpg'},
+            {n: "Waldemar Anton", p: "Zagueiro", i: 29, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/89/10856789_waldemar_anton_20240607115231.jpg'},
+            {n: "Robin Koch", p: "Zagueiro", i: 29, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/88/10856788_robin_koch_20240607115748.jpg'},
+            {n: "Jamal Musiala", p: "Meio-Campo", i: 23, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/76/10856776_jamal_musiala_20240607115411.jpg'},
+            {n: "Florian Wirtz", p: "Meio-Campo", i: 23, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/77/10856777_florian_wirtz_20240607115452.jpg'},
+            {n: "Gündoğan", p: "Meio-Campo", i: 35, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/79/10856779_ilkay_gundogan_20240607115042.jpg'},
+            {n: "Robert Andrich", p: "Volante", i: 31, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSal3z9IRcVGT25TALdsWHbQguTGjn28gtXUA&s'},
+            {n: "Pascal Gross", p: "Meio-Campo", i: 34, img: 'https://cdn-img.zerozero.pt/img/planteis/new/67/83/10856783_pascal_gross_20240607115129.jpg'},
+            {n: "Pavlović", p: "Meio-Campo", i: 22, img: 'https://img.uefa.com/imgml/TP/players/17/2026/324x324/250163777.jpg'},
+            {n: "Chris Führich", p: "Meio-Campo", i: 28, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/85/10856785_chris_fuhrich_20240607115525.jpg'},
+            {n: "Kai Havertz", p: "Atacante", i: 26, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/74/10856774_kai_havertz_20240607115334.jpg'},
+            {n: "Leroy Sané", p: "Ponta", i: 30, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/96/10856796_leroy_sane_20240607114937.jpg'},
+            {n: "Thomas Müller", p: "Atacante", i: 36, img: 'https://www.deutschland.de/sites/default/files/media/image/2018-fif-world-cup-thomas-mueller.jpg'},
+            {n: "Niclas Füllkrug", p: "Centroavante", i: 33, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/84/10856784_niclas_fullkrug_20240607115231.jpg'},
+            {n: "Deniz Undav", p: "Atacante", i: 29, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/92/10856792_deniz_undav_20240607120027.png'},
+            {n: "Maximilian Beier", p: "Atacante", i: 23, img: 'https://cdn-img.staticzz.com/img/planteis/new/67/87/10856787_maximilian_beier_20240607115732.jpg'},
+            {n: "Emre Can", p: "Volante", i: 32, img: 'https://cdn-img.staticzz.com/img/planteis/new/09/20/11230920_emre_can_20240612194348.jpg'},
+            {n: "Benjamin Henrichs", p: "Lateral", i: 29, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTTIfkQ1xD_xENJCfkk9oTUv7P8FOhWXqs7Q&s'},
+        ];
+
+        const squadDiv = document.getElementById('squad-container');
+        squad.forEach(p => {
+            squadDiv.innerHTML += `
+                <div class="player-card">
+                    <div class="player-img" style="background-image: url('${p.img}'); background-size: cover; background-position: top;"></div>
+                    <div class="player-info">
+                        <h4>${p.n}</h4>
+                        <div class="player-age">${p.i} anos</div>
+                        <p>${p.p}</p>
+                    </div>
+                </div>`;
+        });
+
+        // SIMULADOR INTERATIVO
+        const opponents = [
+            { name: "Brasil", color: "#ffe000", flag: "linear-gradient(#009739, #fed100, #012169)" },
+            { name: "França", color: "#002395", flag: "linear-gradient(to right, #002395 33%, #fff 33% 66%, #ed2939 66%)" },
+            { name: "Argentina", color: "#74acdf", flag: "linear-gradient(#74acdf 33%, #fff 33% 66%, #74acdf 66%)" },
+            { name: "Espanha", color: "#aa151b", flag: "linear-gradient(#aa151b 25%, #ffb400 25% 75%, #aa151b 75%)" }
+        ];
+
+        function simulateMatch() {
+            const opp = opponents[Math.floor(Math.random() * opponents.length)];
+            const scoreGer = Math.floor(Math.random() * 8); // Chance de 7x1!
+            const scoreAdv = Math.floor(Math.random() * 3);
+
+            document.getElementById('score-ger').innerText = scoreGer;
+            document.getElementById('score-adv').innerText = scoreAdv;
+            document.getElementById('adv-name').innerText = opp.name;
+            document.getElementById('adv-flag').style.background = opp.flag;
+        }
+
+        // QUIZ
+        function nextQuestion(step, cat) {
+            document.getElementById('step' + step).style.display = 'none';
+            document.getElementById('quiz-result-area').style.display = 'block';
+            document.getElementById('player-result').innerText = cat === 'defesa' ? "RÜDIGER" : (cat === 'meio' ? "MUSIALA" : "HAVERTZ");
+        }
+    </script>
+</body>
+</html>
